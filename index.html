@@ -1,461 +1,539 @@
 <!DOCTYPE html>
-<html lang="gu">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>શુભ લગ્ન | ચિ. નેન્સી & ચિ. હેત — 3D Wedding Invitation</title>
-  <meta name="description" content="ચિ. નેન્સી અને ચિ. હેતના શુભ લગ્નનું 3D આમંત્રણ પત્ર — તા. ૩૧-૦૧-૨૦૨૭, મુ. ધોળી, તા.પો. લુણાવાડા, જિ. મહીસાગર." />
+  <title>Shubh Lagna | Chi. Nancy &amp; Chi. Het — Royal 3D Wedding Invitation</title>
+  <meta name="description" content="Royal 3D Wedding Invitation for Chi. Nancy &amp; Chi. Het — Sunday, 31 January 2027 at Mu. Dholi, Ta.Po. Lunawada, Dist. Mahisagar, Gujarat." />
 
-  <!-- Google Fonts with crisp Gujarati + Royal Serif support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-  <!-- Decorative top silver hairline -->
-  <div class="silver-top-bar" aria-hidden="true"></div>
+<body class="book-mode">
+  <!-- Ambient Golden Sparkle Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-filigree"></div>
+  </div>
 
-  <!-- Navigation Header -->
+  <!-- Top Navigation Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#hero-3d" class="brand-mark">
-        <span class="monogram-badge">N <span class="heart-red">♥</span> H</span>
-        <span class="brand-text" data-i18n="brandTitle">શુભ લગ્ન</span>
-      </a>
+      <button type="button" class="brand-mark" data-goto-page="0">
+        <span class="monogram-badge">N <span class="heart-gold">♥</span> H</span>
+        <span class="brand-text">Shubh Lagna</span>
+      </button>
 
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#hero-3d" data-i18n="navCard">3D કાર્ડ</a>
-        <a href="#invitation" data-i18n="navInvite">આમંત્રણ</a>
-        <a href="#events" data-i18n="navEvents">માંગલિક પ્રસંગો</a>
-        <a href="#venue" data-i18n="navVenue">શુભ સ્થળ</a>
-        <a href="#blessings" data-i18n="navRsvp">આશીર્વાદ</a>
+      <!-- Page Stepper Tabs -->
+      <nav class="page-tabs" id="pageTabs" aria-label="Invitation Pages">
+        <button type="button" class="page-tab is-active" data-goto-page="0"><span>01</span> Cover</button>
+        <button type="button" class="page-tab" data-goto-page="1"><span>02</span> Invitation</button>
+        <button type="button" class="page-tab" data-goto-page="2"><span>03</span> Couple</button>
+        <button type="button" class="page-tab" data-goto-page="3"><span>04</span> Day 1</button>
+        <button type="button" class="page-tab" data-goto-page="4"><span>05</span> Day 2</button>
+        <button type="button" class="page-tab" data-goto-page="5"><span>06</span> Venue &amp; Map</button>
+        <button type="button" class="page-tab" data-goto-page="6"><span>07</span> Blessings</button>
       </nav>
 
       <div class="header-actions">
-        <button id="audioToggleBtn" class="icon-pill" type="button" aria-label="Toggle Ambient Chimes" title="Ambient Shehnai Chimes">
-          <span class="audio-dot"></span>
-          <span id="audioLabel" data-i18n="audioOff">સંગીત</span>
+        <button id="viewModeBtn" class="pill-btn" type="button" title="Switch between Book Page Mode and Full Scroll Mode">
+          <span id="viewModeLabel">Scroll All</span>
         </button>
-        <button id="langToggleBtn" class="lang-pill" type="button" aria-label="Switch Language">
-          <span class="lang-active" data-lang-badge="gu">ગુજ</span>
-          <span class="lang-sep">/</span>
-          <span data-lang-badge="en">ENG</span>
+        <button id="audioToggleBtn" class="pill-btn" type="button" aria-label="Toggle Ambient Chimes">
+          <span class="audio-dot"></span>
+          <span id="audioLabel">Music</span>
         </button>
       </div>
     </div>
-
-    <!-- Mobile Quick Navigation Bar -->
-    <nav class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="#hero-3d" data-i18n="navCard">3D કાર્ડ</a>
-      <a href="#invitation" data-i18n="navInvite">આમંત્રણ</a>
-      <a href="#events" data-i18n="navEvents">માંગલિક પ્રસંગો</a>
-      <a href="#venue" data-i18n="navVenue">શુભ સ્થળ</a>
-      <a href="#blessings" data-i18n="navRsvp">આશીર્વાદ</a>
-    </nav>
   </header>
 
-  <main>
-    <!-- HERO: INTERACTIVE 3D WEDDING CARD STAGE -->
-    <section id="hero-3d" class="hero-stage">
-      <div class="hero-backdrop-ornament" aria-hidden="true"></div>
+  <!-- Main Animated Page Book Wrapper -->
+  <main class="book-viewport">
+    <div class="book-container" id="bookContainer">
 
-      <div class="container hero-layout">
-        <!-- Left Intro Header -->
-        <div class="hero-intro">
-          <p class="sacred-mantra">|| શ્રી ગણેશાય નમઃ ||</p>
-          <div class="silver-divider">
-            <span></span><i>❖</i><span></span>
-          </div>
-          <p class="hero-kicker" data-i18n="heroKicker">શ્રી અંબે માતાજીની અસીમ કૃપાથી શુભ લગ્નોત્સવ</p>
-          <h1 class="couple-display">
-            <span class="bride-name" data-i18n="brideDisplay">ચિ. નેન્સી</span>
-            <span class="ampersand-crest" aria-hidden="true">&amp;</span>
-            <span class="groom-name" data-i18n="groomDisplay">ચિ. હેત</span>
-          </h1>
-          <p class="hero-date-pill">
-            <span data-i18n="weddingDateHero">રવિવાર, તા. ૩૧-૦૧-૨૦૨૭ • વિક્રમ સંવત ૨૦૮૩</span>
-          </p>
-          <p class="hero-subnote" data-i18n="heroHint">
-            નીચેના 3D કાર્ડને ફેરવો અથવા ખોલીને આમંત્રણ પત્ર વાંચો
-          </p>
+      <!-- PAGE 1: ROYAL COVER & INTERACTIVE 3D CARD -->
+      <section class="book-page is-current" data-page="0" aria-label="Page 1: Cover and 3D Card">
+        <div class="page-sheet cover-sheet">
+          <div class="gold-corner tl"></div>
+          <div class="gold-corner tr"></div>
+          <div class="gold-corner bl"></div>
+          <div class="gold-corner br"></div>
 
-          <div class="hero-cta-row">
-            <button id="btnOpenCardPrimary" class="btn-crimson" type="button">
-              <span data-i18n="btnOpenCard">કાર્ડ ખોલો / બંધ કરો</span>
-            </button>
-            <button id="btnAddCalendar" class="btn-silver" type="button">
-              <span data-i18n="btnSaveDate">તારીખ સાચવો (.ics)</span>
-            </button>
-          </div>
-        </div>
+          <div class="cover-grid">
+            <div class="cover-copy">
+              <p class="sacred-mantra">|| Shri Ganeshaya Namah ||</p>
+              <div class="gold-divider left-lg"><span></span><i>✦</i><span></span></div>
+              <p class="eyebrow-gold">With the Boundless Blessings of Maa Ambe</p>
 
-        <!-- Right / Center Interactive 3D WebGL Viewport -->
-        <div class="stage-3d-wrapper">
-          <div class="stage-frame">
-            <div id="webgl-container" class="webgl-canvas-host" role="img" aria-label="Interactive 3D White Red and Silver Wedding Invitation Card">
-              <!-- Three.js Canvas mounts here -->
+              <h1 class="couple-hero-title">
+                <span>Chi. Nancy</span>
+                <span class="hero-amp">&amp;</span>
+                <span>Chi. Het</span>
+              </h1>
+
+              <p class="date-ribbon">Sunday, 31 January 2027 • Vikram Samvat 2083</p>
+              <p class="cover-sub">
+                Rotate the 3D wedding card below, click to unfold its pages, or turn through each chapter of our celebration.
+              </p>
+
+              <!-- Compact Countdown -->
+              <div class="countdown-mini" aria-label="Wedding Countdown">
+                <div class="cd-pill"><strong id="cdDays">000</strong><span>Days</span></div>
+                <div class="cd-pill"><strong id="cdHours">00</strong><span>Hours</span></div>
+                <div class="cd-pill"><strong id="cdMins">00</strong><span>Mins</span></div>
+                <div class="cd-pill"><strong id="cdSecs">00</strong><span>Secs</span></div>
+              </div>
+
+              <div class="hero-cta-row">
+                <button id="btnStartReading" class="btn-gold" type="button">
+                  Open First Page →
+                </button>
+                <button id="btnOpenCardPrimary" class="btn-outline-gold" type="button">
+                  Unfold 3D Card
+                </button>
+              </div>
             </div>
 
-            <!-- Floating 3D Control Dock -->
-            <div class="stage-controls" role="toolbar" aria-label="3D Card Controls">
-              <button class="ctrl-btn is-active" data-camera-preset="cover" type="button" data-i18n="ctrlCover">મુખપૃષ્ઠ</button>
-              <button class="ctrl-btn" data-camera-preset="inside" type="button" data-i18n="ctrlInside">અંદર વાંચો</button>
-              <button class="ctrl-btn" data-camera-preset="back" type="button" data-i18n="ctrlBack">નિમંત્રક</button>
-              <button class="ctrl-btn" id="btnAutoSpin" type="button" aria-pressed="false" data-i18n="ctrlSpin">360° ફેરવો</button>
+            <!-- Interactive 3D WebGL / CSS 3D Stage -->
+            <div class="stage-3d-shell">
+              <div class="stage-gold-frame">
+                <div id="webgl-container" class="webgl-canvas-host" role="img" aria-label="Interactive 3D Emerald and Gold Wedding Card"></div>
+                <div class="drag-badge">Drag 360° • Click Card to Open</div>
+                <div class="stage-controls" role="toolbar" aria-label="3D Card Controls">
+                  <button class="ctrl-btn is-active" data-camera-preset="cover" type="button">Front</button>
+                  <button class="ctrl-btn" data-camera-preset="inside" type="button">Inside</button>
+                  <button class="ctrl-btn" data-camera-preset="back" type="button">Hosts</button>
+                  <button class="ctrl-btn" id="btnAutoSpin" type="button" aria-pressed="false">360° Spin</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: SACRED INVITATION LETTER -->
+      <section class="book-page" data-page="1" aria-label="Page 2: Sacred Invitation">
+        <div class="page-sheet letter-sheet">
+          <div class="gold-corner tl"></div>
+          <div class="gold-corner tr"></div>
+          <div class="gold-corner bl"></div>
+          <div class="gold-corner br"></div>
+
+          <div class="page-head-row">
+            <span class="page-chapter">Chapter 01 • Sacred Blessings</span>
+            <span class="page-num-tag">Page 2 / 7</span>
+          </div>
+
+          <div class="letter-inner">
+            <p class="shloka-sanskrit">
+              “Vakratunda Mahakaya Suryakoti Samaprabha |<br />
+              Nirvighnam Kuru Me Deva Sarva Karyeshu Sarvada ||”
+            </p>
+            <h2 class="royal-heading">Cordial Wedding Invitation</h2>
+            <div class="gold-divider"><span></span><i>❖</i><span></span></div>
+
+            <p class="salutation">Dear Loved Ones &amp; Respected Elders,</p>
+
+            <p class="letter-paragraph">
+              From the auspicious village of <strong>Dholi</strong>, <strong>Shri Vadilal Sankalbhai Patel</strong> &amp;
+              <strong>A.Sau. Rasilaben Vadilal Patel</strong> convey warm greetings of <em>Jay Shri Ambe</em>.
+            </p>
+
+            <p class="letter-paragraph">
+              With the boundless grace and blessings of Maa Ambe, we are delighted to announce the auspicious wedding of
+              the beloved daughter of <strong>Shri Jayeshbhai Vadilal Patel</strong> &amp; <strong>A.Sau. Shilpaben Jayeshbhai Patel</strong>,
+            </p>
+
+            <div class="letter-couple-banner">
+              <div class="banner-name">Chi. Nancy</div>
+              <div class="banner-weds">Weds</div>
+              <div class="banner-name">Chi. Het</div>
             </div>
 
-            <div class="drag-badge" data-i18n="dragTip">માઉસ કે આંગળીથી 360° ફેરવો • કાર્ડ પર ક્લિક કરો</div>
+            <p class="letter-paragraph">
+              (Beloved son of <strong>Shri Alpeshbhai Jayantibhai Patel</strong> &amp; <strong>A.Sau. Kalpanaben Alpeshbhai Patel</strong>,
+              resident of <strong>Village - Motighoda</strong>).
+            </p>
+
+            <p class="letter-paragraph">
+              The sacred marriage ceremony is auspiciously scheduled on <strong>Vikram Samvat 2083, Posh Vad - Dasham</strong>,
+              <strong>Sunday, 31 January 2027</strong>. We warmly invite you and your entire family to grace this joyous occasion
+              and shower your heartfelt blessings upon the newlyweds.
+            </p>
+
+            <div class="page-inline-cta">
+              <button type="button" class="btn-gold" data-next-page>Meet the Bride &amp; Groom →</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- COUNTDOWN STRIP -->
-    <section class="countdown-band" aria-label="Wedding Countdown">
-      <div class="container countdown-inner">
-        <div class="countdown-heading">
-          <span class="crimson-dot"></span>
-          <span data-i18n="countdownTitle">હસ્ત મેળાપ શુભ મુહૂર્ત સુધી બાકી સમય</span>
-        </div>
-        <div class="countdown-grid" id="countdownGrid">
-          <div class="cd-box">
-            <span class="cd-num" id="cdDays">000</span>
-            <span class="cd-lbl" data-i18n="cdDays">દિવસ</span>
+      <!-- PAGE 3: THE COUPLE & SAVE THE DATE -->
+      <section class="book-page" data-page="2" aria-label="Page 3: The Bride and Groom">
+        <div class="page-sheet couple-sheet">
+          <div class="gold-corner tl"></div>
+          <div class="gold-corner tr"></div>
+          <div class="gold-corner bl"></div>
+          <div class="gold-corner br"></div>
+
+          <div class="page-head-row">
+            <span class="page-chapter">Chapter 02 • The Union</span>
+            <span class="page-num-tag">Page 3 / 7</span>
           </div>
-          <div class="cd-box">
-            <span class="cd-num" id="cdHours">00</span>
-            <span class="cd-lbl" data-i18n="cdHours">કલાક</span>
+
+          <div class="section-center-head">
+            <p class="eyebrow-gold">Two Families, One Eternal Bond</p>
+            <h2 class="royal-heading">The Bride &amp; The Groom</h2>
+            <div class="gold-divider"><span></span><i>♥</i><span></span></div>
           </div>
-          <div class="cd-box">
-            <span class="cd-num" id="cdMins">00</span>
-            <span class="cd-lbl" data-i18n="cdMins">મિનિટ</span>
-          </div>
-          <div class="cd-box">
-            <span class="cd-num" id="cdSecs">00</span>
-            <span class="cd-lbl" data-i18n="cdSecs">સેકન્ડ</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- SACRED INVITATION & FAMILY DETAILS -->
-    <section id="invitation" class="section-padded section-pearl">
-      <div class="container">
-        <div class="section-header">
-          <p class="shloka-small">વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ । નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥</p>
-          <h2 class="section-title" data-i18n="inviteHeading">સ્નેહભર્યું લગ્ન આમંત્રણ</h2>
-          <div class="silver-divider"><span></span><i>❖</i><span></span></div>
-        </div>
-
-        <div class="invitation-letter-card tilt-card">
-          <div class="card-corner tl"></div>
-          <div class="card-corner tr"></div>
-          <div class="card-corner bl"></div>
-          <div class="card-corner br"></div>
-
-          <p class="letter-salutation" data-i18n="letterSalutation">સ્નેહીશ્રી,</p>
-          <p class="letter-blessings" data-i18n="letterIntro">
-            શુભ સ્થળ ધોળીથી લી. <strong>શ્રી વાડીલાલ સાંકળભાઈ પટેલ</strong> તથા <strong>અ.સૌ. રસીલાબેન વાડીલાલ પટેલ</strong>ના જય શ્રી અંબે વાંચશોજી.
-            સહર્ષ જણાવવાનું કે શ્રી અંબે માતાજીની અસીમ કૃપાથી અમારા સુપુત્ર
-            <strong>શ્રી જયેશભાઈ વાડીલાલ પટેલ</strong> તથા <strong>અ.સૌ. શિલ્પાબેન જયેશભાઈ પટેલ</strong>ની સુપુત્રી
-          </p>
-
-          <!-- Couple Showcase -->
-          <div class="couple-showcase">
-            <div class="person-card tilt-card">
-              <div class="person-crest">
-                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
-                  <circle cx="32" cy="32" r="29" stroke="#C0C5CE" stroke-width="1.5" stroke-dasharray="3 3"/>
-                  <path d="M32 14C37 14 40 19 40 24C40 29 36 33 32 33C28 33 24 29 24 24C24 19 27 14 32 14Z" stroke="#9E1324" stroke-width="2"/>
-                  <path d="M20 50C20 41 25 36 32 36C39 36 44 41 44 50" stroke="#9E1324" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M25 18L32 10L39 18" stroke="#9E1324" stroke-width="1.5" stroke-linecap="round"/>
+          <div class="couple-cards-grid">
+            <article class="royal-person-card">
+              <div class="crest-emblem">
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <path d="M32 15C36.5 15 40 19 40 24C40 29 36.5 33 32 33C27.5 33 24 29 24 24C24 19 27.5 15 32 15Z" stroke="#f0d58c" stroke-width="2" />
+                  <path d="M19 50C19 41 24.5 36 32 36C39.5 36 45 41 45 50" stroke="#f0d58c" stroke-width="2" stroke-linecap="round" />
+                  <path d="M24 18L32 10L40 18" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round" />
                 </svg>
               </div>
-              <span class="role-tag" data-i18n="brideTag">સુપુત્રી (વધૂ)</span>
-              <h3 class="person-name" data-i18n="brideFullName">ચિ. નેન્સી</h3>
-              <p class="parent-lines" data-i18n="brideParents">
-                શ્રી જયેશભાઈ વાડીલાલ પટેલ<br/>
-                અ.સૌ. શિલ્પાબેન જયેશભાઈ પટેલ
-              </p>
-              <p class="origin-line" data-i18n="brideOrigin">મુ. ધોળી, તા.પો. લુણાવાડા, જિ. મહીસાગર</p>
-            </div>
+              <span class="role-badge">The Bride</span>
+              <h3>Chi. Nancy</h3>
+              <p class="lineage-label">Daughter of</p>
+              <p class="lineage-names">Shri Jayeshbhai Vadilal Patel<br />&amp; A.Sau. Shilpaben Jayeshbhai Patel</p>
+              <p class="grandparents-note">Granddaughter of Shri Vadilal Sankalbhai Patel &amp; A.Sau. Rasilaben Vadilal Patel</p>
+              <div class="origin-pill">Mu. Dholi, Ta.Po. Lunawada, Dist. Mahisagar</div>
+            </article>
 
-            <div class="union-emblem" aria-hidden="true">
-              <div class="silver-ring">
-                <span>શુભ<br/>લગ્ન</span>
+            <div class="union-seal-col" aria-hidden="true">
+              <div class="gold-medallion">
+                <span>31<br /><small>JAN<br />2027</small></span>
               </div>
             </div>
 
-            <div class="person-card tilt-card">
-              <div class="person-crest">
-                <svg viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
-                  <circle cx="32" cy="32" r="29" stroke="#C0C5CE" stroke-width="1.5" stroke-dasharray="3 3"/>
-                  <path d="M32 16C36.5 16 40 20 40 24.5C40 29 36.5 33 32 33C27.5 33 24 29 24 24.5C24 20 27.5 16 32 16Z" stroke="#9E1324" stroke-width="2"/>
-                  <path d="M20 50C20 41 25 36 32 36C39 36 44 41 44 50" stroke="#9E1324" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M24 20C27 13 37 13 40 20" stroke="#9E1324" stroke-width="2"/>
-                  <circle cx="32" cy="12" r="2" fill="#9E1324"/>
+            <article class="royal-person-card">
+              <div class="crest-emblem">
+                <svg viewBox="0 0 64 64" width="52" height="52" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <path d="M32 16C36.5 16 40 20 40 24.5C40 29 36.5 33 32 33C27.5 33 24 29 24 24.5C24 20 27.5 16 32 16Z" stroke="#f0d58c" stroke-width="2" />
+                  <path d="M19 50C19 41 24.5 36 32 36C39.5 36 45 41 45 50" stroke="#f0d58c" stroke-width="2" stroke-linecap="round" />
+                  <path d="M24 20C27 12.5 37 12.5 40 20" stroke="#d4af37" stroke-width="2" />
+                  <circle cx="32" cy="11.5" r="2.2" fill="#f0d58c" />
                 </svg>
               </div>
-              <span class="role-tag" data-i18n="groomTag">સુપુત્ર (વર)</span>
-              <h3 class="person-name" data-i18n="groomFullName">ચિ. હેત</h3>
-              <p class="parent-lines" data-i18n="groomParents">
-                શ્રી અલ્પેશભાઈ જયંતિભાઈ પટેલ<br/>
-                અ.સૌ. કલ્પનાબેન અલ્પેશભાઈ પટેલ
+              <span class="role-badge">The Groom</span>
+              <h3>Chi. Het</h3>
+              <p class="lineage-label">Son of</p>
+              <p class="lineage-names">Shri Alpeshbhai Jayantibhai Patel<br />&amp; A.Sau. Kalpanaben Alpeshbhai Patel</p>
+              <p class="grandparents-note">Vikram Samvat 2083 • Posh Vad - Dasham</p>
+              <div class="origin-pill">Village - Motighoda</div>
+            </article>
+          </div>
+
+          <div class="page-inline-cta">
+            <button id="btnAddCalendar" class="btn-outline-gold" type="button">Save Date to Calendar (.ics)</button>
+            <button type="button" class="btn-gold" data-next-page>Explore Day 1 Ceremonies →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: DAY 1 CEREMONIES (SATURDAY, 30 JAN 2027) -->
+      <section class="book-page" data-page="3" aria-label="Page 4: Day 1 Ceremonies">
+        <div class="page-sheet events-sheet">
+          <div class="gold-corner tl"></div>
+          <div class="gold-corner tr"></div>
+          <div class="gold-corner bl"></div>
+          <div class="gold-corner br"></div>
+
+          <div class="page-head-row">
+            <span class="page-chapter">Chapter 03 • Mangalik Prasango</span>
+            <span class="page-num-tag">Page 4 / 7</span>
+          </div>
+
+          <div class="section-center-head">
+            <p class="eyebrow-gold">Saturday, 30 January 2027</p>
+            <h2 class="royal-heading">Day 1 — Pre-Wedding Festivities</h2>
+            <div class="gold-divider"><span></span><i>✦</i><span></span></div>
+          </div>
+
+          <div class="ceremonies-grid five-col">
+            <article class="ceremony-card">
+              <div class="ceremony-num">01</div>
+              <span class="ceremony-time">8:00 AM</span>
+              <h3>Ganesh Sthapana</h3>
+              <p>Sacred invocation and puja of Lord Ganesha to inaugurate the auspicious wedding celebrations.</p>
+            </article>
+
+            <article class="ceremony-card">
+              <div class="ceremony-num">02</div>
+              <span class="ceremony-time">9:00 AM</span>
+              <h3>Mandap Muhurat</h3>
+              <p>Consecration of the sacred wedding mandap accompanied by Vedic mantras and family blessings.</p>
+            </article>
+
+            <article class="ceremony-card">
+              <div class="ceremony-num">03</div>
+              <span class="ceremony-time">10:00 AM</span>
+              <h3>Grahshanti</h3>
+              <p>Navagraha Puja and sacred Havan seeking peace, harmony, and divine prosperity for the couple.</p>
+            </article>
+
+            <article class="ceremony-card">
+              <div class="ceremony-num">04</div>
+              <span class="ceremony-time">2:00 PM</span>
+              <h3>Mameru</h3>
+              <p>Joyous traditional ceremony honoring the maternal family's love, blessings, and gifts.</p>
+            </article>
+
+            <article class="ceremony-card ceremony-featured">
+              <div class="ceremony-num">05</div>
+              <span class="ceremony-time">9:00 PM</span>
+              <h3>Raas-Garba</h3>
+              <p>A vibrant evening of traditional Gujarati Garba, dandiya, music, and joyful celebration.</p>
+            </article>
+          </div>
+
+          <div class="page-inline-cta">
+            <button type="button" class="btn-gold" data-next-page>Next: Wedding Day (Jan 31) →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: DAY 2 WEDDING DAY (SUNDAY, 31 JAN 2027) -->
+      <section class="book-page" data-page="4" aria-label="Page 5: Wedding Day Ceremonies">
+        <div class="page-sheet events-sheet">
+          <div class="gold-corner tl"></div>
+          <div class="gold-corner tr"></div>
+          <div class="gold-corner bl"></div>
+          <div class="gold-corner br"></div>
+
+          <div class="page-head-row">
+            <span class="page-chapter">Chapter 04 • The Wedding Day</span>
+            <span class="page-num-tag">Page 5 / 7</span>
+          </div>
+
+          <div class="section-center-head">
+            <p class="eyebrow-gold">Sunday, 31 January 2027</p>
+            <h2 class="royal-heading">Day 2 — Shubh Lagna &amp; Hast Melap</h2>
+            <div class="gold-divider"><span></span><i>❖</i><span></span></div>
+          </div>
+
+          <div class="ceremonies-grid three-col">
+            <article class="ceremony-card">
+              <div class="ceremony-num">06</div>
+              <span class="ceremony-time">9:30 AM</span>
+              <h3>Jan Aagman</h3>
+              <p>Grand ceremonial welcome of the Groom Chi. Het and the festive wedding procession with music and warmth.</p>
+            </article>
+
+            <article class="ceremony-card">
+              <div class="ceremony-num">07</div>
+              <span class="ceremony-time">11:00 AM</span>
+              <h3>Bhojan Samarambh</h3>
+              <p>Traditional festive wedding feast served with love and hospitality for all guests, relatives, and friends.</p>
+            </article>
+
+            <article class="ceremony-card ceremony-grand">
+              <div class="ceremony-num">08</div>
+              <span class="ceremony-time">12:00 PM • Shubh Muhurat</span>
+              <h3>Hast Melap</h3>
+              <p>The sacred union of <strong>Chi. Nancy &amp; Chi. Het</strong> as they take their eternal vows amidst Vedic chants and blessings.</p>
+            </article>
+          </div>
+
+          <div class="page-inline-cta">
+            <button type="button" class="btn-gold" data-next-page>View Wedding Venue &amp; Map →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: VENUE & INTERACTIVE GOOGLE MAP -->
+      <section class="book-page" data-page="5" aria-label="Page 6: Venue and Map">
+        <div class="page-sheet venue-sheet">
+          <div class="gold-corner tl"></div>
+          <div class="gold-corner tr"></div>
+          <div class="gold-corner bl"></div>
+          <div class="gold-corner br"></div>
+
+          <div class="page-head-row">
+            <span class="page-chapter">Chapter 05 • Shubh Lagna Sthal</span>
+            <span class="page-num-tag">Page 6 / 7</span>
+          </div>
+
+          <div class="venue-layout">
+            <div class="venue-info-panel">
+              <p class="eyebrow-gold">Wedding Destination</p>
+              <h2 class="royal-heading">Mu. Dholi, Ta.Po. Lunawada</h2>
+              <p class="venue-dist">District Mahisagar, Gujarat, India</p>
+              <div class="gold-divider left-lg"><span></span><i>✦</i><span></span></div>
+              <p class="venue-copy">
+                All wedding rituals, Mangalik Prasango, Raas-Garba, and the Hast Melap ceremony will be held at
+                <strong>Village Dholi (Taluka &amp; Post Lunawada, District Mahisagar)</strong>.
+                Your gracious presence will make our family celebration truly unforgettable.
               </p>
-              <p class="origin-line" data-i18n="groomOrigin">ગામ - મોતીઘોડા</p>
-            </div>
-          </div>
 
-          <p class="letter-closing" data-i18n="letterClosing">
-            સાથે વિક્રમ સંવત ૨૦૮૩ પોષ વદ - દશમ ને <strong>રવિવાર, તા. ૩૧-૦૧-૨૦૨૭</strong>ના શુભદિને નિરધાર્યા છે.
-            તો આ શુભ પ્રસંગે નવદંપતિને અંતરના આશીર્વાદ આપવા આપ સહકુટુંબ સહ પરિવાર સાથે પધારવા ભાવભીનું આમંત્રણ છે.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- MANGALIK PRASANGO (WEDDING EVENTS) -->
-    <section id="events" class="section-padded section-white">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow-crimson" data-i18n="eventsEyebrow">શુભ માંગલિક પ્રસંગોની રૂપરેખા</p>
-          <h2 class="section-title" data-i18n="eventsHeading">માંગલિક પ્રસંગો</h2>
-          <div class="silver-divider"><span></span><i>卐</i><span></span></div>
-        </div>
-
-        <!-- Day Filter Tabs -->
-        <div class="day-tabs" role="tablist" aria-label="Filter ceremonies by day">
-          <button class="day-tab is-active" data-day="all" role="tab" aria-selected="true" data-i18n="tabAll">બધા પ્રસંગો (૮)</button>
-          <button class="day-tab" data-day="day1" role="tab" aria-selected="false" data-i18n="tabDay1">શનિવાર • ૩૦-૦૧-૨૦૨૭</button>
-          <button class="day-tab" data-day="day2" role="tab" aria-selected="false" data-i18n="tabDay2">રવિવાર • ૩૧-૦૧-૨૦૨૭</button>
-        </div>
-
-        <div class="events-grid" id="eventsGrid">
-          <!-- Day 1: Saturday 30-01-2027 -->
-          <article class="event-card tilt-card" data-day-group="day1">
-            <div class="event-badge">01</div>
-            <div class="event-day-chip" data-i18n="ev1Day">તા. ૩૦-૦૧-૨૦૨૭, શનિવાર</div>
-            <h3 class="event-title" data-i18n="ev1Title">ગણેશ સ્થાપના</h3>
-            <p class="event-time" data-i18n="ev1Time">સવારે ૮:૦૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev1Desc">વિઘ્નહર્તા શ્રી ગણેશજીની પૂજા અને શુભ પ્રસંગોનો મંગલ આરંભ.</p>
-          </article>
-
-          <article class="event-card tilt-card" data-day-group="day1">
-            <div class="event-badge">02</div>
-            <div class="event-day-chip" data-i18n="ev2Day">તા. ૩૦-૦૧-૨૦૨૭, શનિવાર</div>
-            <h3 class="event-title" data-i18n="ev2Title">મંડપ મુહૂર્ત</h3>
-            <p class="event-time" data-i18n="ev2Time">સવારે ૯:૦૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev2Desc">પવિત્ર વૈદિક મંત્રોચ્ચાર સાથે લગ્ન મંડપનું શુભ સ્થાપન.</p>
-          </article>
-
-          <article class="event-card tilt-card" data-day-group="day1">
-            <div class="event-badge">03</div>
-            <div class="event-day-chip" data-i18n="ev3Day">તા. ૩૦-૦૧-૨૦૨૭, શનિવાર</div>
-            <h3 class="event-title" data-i18n="ev3Title">ગ્રહશાંતિ</h3>
-            <p class="event-time" data-i18n="ev3Time">સવારે ૧૦:૦૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev3Desc">સુખ, શાંતિ અને સમૃદ્ધિ માટે નવગ્રહ પૂજન તથા હવન.</p>
-          </article>
-
-          <article class="event-card tilt-card" data-day-group="day1">
-            <div class="event-badge">04</div>
-            <div class="event-day-chip" data-i18n="ev4Day">તા. ૩૦-૦૧-૨૦૨૭, શનિવાર</div>
-            <h3 class="event-title" data-i18n="ev4Title">મામેરૂ</h3>
-            <p class="event-time" data-i18n="ev4Time">બપોરે ૨:૦૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev4Desc">મોસાળ પક્ષના સ્નેહ અને આશીર્વાદ સાથે પરંપરાગત મામેરૂ પ્રસંગ.</p>
-          </article>
-
-          <article class="event-card tilt-card" data-day-group="day1">
-            <div class="event-badge">05</div>
-            <div class="event-day-chip" data-i18n="ev5Day">તા. ૩૦-૦૧-૨૦૨૭, શનિવાર</div>
-            <h3 class="event-title" data-i18n="ev5Title">રાસ-ગરબા</h3>
-            <p class="event-time" data-i18n="ev5Time">રાત્રીના ૯:૦૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev5Desc">સંગીત, દાંડિયા અને પરિવારજનો સાથે ઉમંગભરી ગરબાની રમઝટ.</p>
-          </article>
-
-          <!-- Day 2: Sunday 31-01-2027 -->
-          <article class="event-card tilt-card" data-day-group="day2">
-            <div class="event-badge">06</div>
-            <div class="event-day-chip" data-i18n="ev6Day">તા. ૩૧-૦૧-૨૦૨૭, રવિવાર</div>
-            <h3 class="event-title" data-i18n="ev6Title">જાન આગમન</h3>
-            <p class="event-time" data-i18n="ev6Time">સવારે ૯:૩૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev6Desc">વરરાજા અને જાનૈયાઓનું હર્ષોલ્લાસ અને વાજતે-ગાજતે ભવ્ય સ્વાગત.</p>
-          </article>
-
-          <article class="event-card tilt-card" data-day-group="day2">
-            <div class="event-badge">07</div>
-            <div class="event-day-chip" data-i18n="ev7Day">તા. ૩૧-૦૧-૨૦૨૭, રવિવાર</div>
-            <h3 class="event-title" data-i18n="ev7Title">ભોજન સમારંભ</h3>
-            <p class="event-time" data-i18n="ev7Time">સવારે ૧૧:૦૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev7Desc">સર્વે સ્નેહીજનો અને મહેમાનો માટે પ્રેમભર્યું સ્વરુચિ ભોજન.</p>
-          </article>
-
-          <article class="event-card event-highlight tilt-card" data-day-group="day2">
-            <div class="event-badge">08</div>
-            <div class="event-day-chip" data-i18n="ev8Day">તા. ૩૧-૦૧-૨૦૨૭, રવિવાર</div>
-            <h3 class="event-title" data-i18n="ev8Title">હસ્ત મેળાપ</h3>
-            <p class="event-time" data-i18n="ev8Time">બપોરે ૧૨:૦૦ કલાકે</p>
-            <div class="event-silver-line"></div>
-            <p class="event-desc" data-i18n="ev8Desc">ચિ. નેન્સી અને ચિ. હેતનો પવિત્ર પાણિગ્રહણ તથા સપ્તપદી શુભ મુહૂર્ત.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- VENUE & NIMANTRAK (HOSTS) -->
-    <section id="venue" class="section-padded section-pearl">
-      <div class="container venue-hosts-grid">
-        <!-- Venue Card -->
-        <div class="luxury-panel tilt-card">
-          <span class="panel-tag" data-i18n="venueTag">શુભ લગ્ન સ્થળ</span>
-          <h2 class="panel-title" data-i18n="venuePlace">મુ. ધોળી, તા.પો. લુણાવાડા</h2>
-          <p class="panel-subtitle" data-i18n="venueDist">જિ. મહીસાગર, ગુજરાત</p>
-          <div class="silver-divider left-align"><span></span><i>❖</i><span></span></div>
-          <p class="panel-body" data-i18n="venueNote">
-            તમામ માંગલિક પ્રસંગો તથા શુભ લગ્ન સમારંભ મુકામ ધોળી ખાતે યોજાશે. આપ સૌની ઉપસ્થિતિ અમારા આનંદને બમણો કરશે.
-          </p>
-
-          <!-- Embedded Interactive Google Map -->
-          <div class="map-embed-frame">
-            <iframe
-              title="Shubh Lagna Sthal - Dholi, Lunawada, Mahisagar Google Map"
-              src="https://maps.google.com/maps?q=Dholi,Lunawada,Mahisagar,Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-          </div>
-
-          <div class="panel-actions map-actions">
-            <a
-              class="btn-crimson"
-              href="https://www.google.com/maps/search/?api=1&query=Dholi+Lunawada+Mahisagar+Gujarat"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="btnMaps"
-            >
-              Google Maps માં જુઓ
-            </a>
-            <a
-              class="btn-silver"
-              href="https://www.google.com/maps/dir/?api=1&destination=Dholi,Lunawada,Mahisagar,Gujarat"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="btnDirections"
-            >
-              રસ્તો જુઓ (Directions)
-            </a>
-          </div>
-        </div>
-
-        <!-- Hosts / Nimantrak Card -->
-        <div class="luxury-panel hosts-panel tilt-card">
-          <span class="panel-tag" data-i18n="hostsTag">નિમંત્રક</span>
-          <h2 class="panel-title" data-i18n="hostsHeading">દર્શનાભિલાષી તથા નિમંત્રક</h2>
-          <div class="silver-divider left-align"><span></span><i>❖</i><span></span></div>
-          <ul class="hosts-list">
-            <li>
-              <strong data-i18n="host1">શ્રી પટેલ જયેશભાઈ વાડીલાલ</strong>
-            </li>
-            <li>
-              <strong data-i18n="host2">અ.સૌ. પટેલ શિલ્પાબેન જયેશભાઈ</strong>
-            </li>
-          </ul>
-          <div class="elder-blessing-box">
-            <span class="elder-label" data-i18n="eldersLabel">વડીલોના આશીર્વાદ</span>
-            <p data-i18n="eldersNames">શ્રી વાડીલાલ સાંકળભાઈ પટેલ • અ.સૌ. રસીલાબેન વાડીલાલ પટેલ</p>
-          </div>
-          <p class="host-location-line" data-i18n="hostLocation">
-            શુભ સ્થળ : મુ. ધોળી, તા.પો. લુણાવાડા, જિ. મહીસાગર
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE BLESSINGS & RSVP -->
-    <section id="blessings" class="section-padded section-white">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow-crimson" data-i18n="rsvpEyebrow">નવદંપતિ માટે શુભેચ્છાઓ</p>
-          <h2 class="section-title" data-i18n="rsvpHeading">આશીર્વાદ અને હાજરી નોંધ</h2>
-          <div class="silver-divider"><span></span><i>♥</i><span></span></div>
-        </div>
-
-        <div class="rsvp-grid">
-          <form id="wishesForm" class="luxury-panel form-panel">
-            <div class="form-group">
-              <label for="guestName" data-i18n="lblName">આપનું નામ</label>
-              <input id="guestName" type="text" required placeholder="દા.ત. રાજેશભાઈ પટેલ" />
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="guestCount" data-i18n="lblGuests">પરિવારના સભ્યો</label>
-                <select id="guestCount">
-                  <option value="1">1</option>
-                  <option value="2" selected>2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5+">5+</option>
-                </select>
+              <div class="venue-highlights">
+                <div class="v-item">
+                  <span>Dates</span>
+                  <strong>30 &amp; 31 January 2027</strong>
+                </div>
+                <div class="v-item">
+                  <span>Hast Melap</span>
+                  <strong>12:00 PM (Sunday)</strong>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="attendanceStatus" data-i18n="lblAttending">ઉપસ્થિતિ</label>
-                <select id="attendanceStatus">
-                  <option value="attending" data-i18n="optYes">સહ પરિવાર પધારીશું</option>
-                  <option value="blessing" data-i18n="optBless">અંતરથી આશીર્વાદ</option>
-                </select>
+
+              <div class="map-actions">
+                <a
+                  class="btn-gold"
+                  href="https://www.google.com/maps/search/?api=1&query=Dholi+Lunawada+Mahisagar+Gujarat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open in Google Maps
+                </a>
+                <a
+                  class="btn-outline-gold"
+                  href="https://www.google.com/maps/dir/?api=1&destination=Dholi,Lunawada,Mahisagar,Gujarat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Get Directions
+                </a>
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="guestMessage" data-i18n="lblMessage">શુભેચ્છા સંદેશ</label>
-              <textarea id="guestMessage" rows="3" required placeholder="ચિ. નેન્સી અને ચિ. હેતને શુભ લગ્નની હાર્દિક શુભેચ્છાઓ..."></textarea>
+            <div class="map-embed-frame">
+              <iframe
+                title="Shubh Lagna Sthal - Dholi, Lunawada, Mahisagar Google Map"
+                src="https://maps.google.com/maps?q=Dholi,Lunawada,Mahisagar,Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="page-inline-cta">
+            <button type="button" class="btn-gold" data-next-page>Hosts &amp; Send Your Blessings →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: HOSTS / NIMANTRAK & RSVP BLESSINGS -->
+      <section class="book-page" data-page="6" aria-label="Page 7: Hosts and Blessings">
+        <div class="page-sheet rsvp-sheet">
+          <div class="gold-corner tl"></div>
+          <div class="gold-corner tr"></div>
+          <div class="gold-corner bl"></div>
+          <div class="gold-corner br"></div>
+
+          <div class="page-head-row">
+            <span class="page-chapter">Chapter 06 • Hosts &amp; RSVP</span>
+            <span class="page-num-tag">Page 7 / 7</span>
+          </div>
+
+          <div class="final-page-grid">
+            <!-- Left Column: Hosts + RSVP Form -->
+            <div class="rsvp-col">
+              <div class="hosts-card-box">
+                <span class="role-badge">Invited By (Nimantrak)</span>
+                <h2 class="hosts-title">With Warmest Regards</h2>
+                <ul class="hosts-list">
+                  <li>Shri Patel Jayeshbhai Vadilal</li>
+                  <li>A.Sau. Patel Shilpaben Jayeshbhai</li>
+                </ul>
+                <p class="elders-line">
+                  <strong>Blessings from Elders:</strong> Shri Vadilal Sankalbhai Patel &amp; A.Sau. Rasilaben Vadilal Patel
+                </p>
+                <p class="venue-mini">Venue: Mu. Dholi, Ta.Po. Lunawada, Dist. Mahisagar</p>
+              </div>
+
+              <form id="wishesForm" class="rsvp-form-box">
+                <h3>Send Your Blessings &amp; RSVP</h3>
+
+                <div class="form-group">
+                  <label for="guestName">Your Full Name</label>
+                  <input id="guestName" type="text" required placeholder="e.g., Rajeshbhai Patel" />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="guestCount">Family Members</label>
+                    <select id="guestCount">
+                      <option value="1">1</option>
+                      <option value="2" selected>2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5+">5+</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="attendanceStatus">Attendance</label>
+                    <select id="attendanceStatus">
+                      <option value="attending">Joining with Family</option>
+                      <option value="blessing">Sending Heartfelt Blessings</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="guestMessage">Blessing Message</label>
+                  <textarea id="guestMessage" rows="3" required placeholder="Heartfelt wedding wishes for Chi. Nancy &amp; Chi. Het..."></textarea>
+                </div>
+
+                <div id="rsvpFeedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn-gold full-width">Send Blessings</button>
+                  <button type="button" id="btnSendWhatsApp" class="btn-outline-gold full-width">Also Send via WhatsApp</button>
+                </div>
+              </form>
             </div>
 
-            <div id="rsvpFeedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></div>
-
-            <div class="form-submit-row">
-              <button type="submit" class="btn-crimson full-width" data-i18n="btnSendWish">
-                આશીર્વાદ મોકલો
-              </button>
-              <button type="button" id="btnSendWhatsApp" class="btn-silver full-width" data-i18n="btnSendWhatsApp">
-                WhatsApp પર પણ મોકલો
-              </button>
-            </div>
-          </form>
-
-          <div class="wishes-wall-panel">
-            <div class="wall-header-row">
-              <h3 class="wall-title" data-i18n="wallTitle">પ્રેમભર્યા આશીર્વાદ</h3>
-              <span id="wishesStats" class="wishes-stats-pill"></span>
-            </div>
-            <div id="wishesList" class="wishes-list">
-              <!-- Populated dynamically by app.js -->
+            <!-- Right Column: Live Wishes Wall -->
+            <div class="wishes-wall-panel">
+              <div class="wall-header-row">
+                <h3 class="wall-title">Heartfelt Wishes Wall</h3>
+                <span id="wishesStats" class="wishes-stats-pill"></span>
+              </div>
+              <div id="wishesList" class="wishes-list">
+                <!-- Populated dynamically by app.js -->
+              </div>
             </div>
           </div>
         </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Page Turn Controls Bar -->
+    <div class="book-nav-dock" id="bookNavDock" aria-label="Book Page Navigation">
+      <button id="btnPrevPage" class="dock-btn" type="button" disabled>
+        ← Previous Page
+      </button>
+      <div class="dock-indicator">
+        <span id="pageCounterLabel">Page 1 of 7</span>
+        <div class="dock-dots" id="dockDots" aria-hidden="true"></div>
       </div>
-    </section>
+      <button id="btnNextPage" class="dock-btn dock-btn-primary" type="button">
+        Next Page →
+      </button>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-monogram">ચિ. નેન્સી ♥ ચિ. હેત</div>
-      <p class="footer-date" data-i18n="footerDate">૩૧ જાન્યુઆરી ૨૦૨૭ • મુ. ધોળી, તા.પો. લુણાવાડા, જિ. મહીસાગર</p>
-      <a href="#hero-3d" class="back-top-link" data-i18n="backToTop">ફરીથી 3D કાર્ડ જુઓ ↑</a>
+      <div class="footer-monogram">Chi. Nancy ♥ Chi. Het</div>
+      <p class="footer-date">Sunday, 31 January 2027 • Mu. Dholi, Ta.Po. Lunawada, Dist. Mahisagar, Gujarat</p>
     </div>
   </footer>
 
-  <!-- Local Three.js r128 + OrbitControls (offline-safe) -->
+  <!-- Local Three.js r128 + OrbitControls (plus automatic CDN + CSS 3D fallback) -->
   <script src="./vendor/three.min.js"></script>
   <script src="./vendor/OrbitControls.js"></script>
   <script src="./cardTextures.js"></script>

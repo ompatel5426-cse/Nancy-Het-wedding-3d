@@ -1,9 +1,184 @@
 (function (global) {
   "use strict";
 
+  function initCss3DFallbackCard(container, options = {}) {
+    if (!container || !global.WeddingCardTextures) return null;
+
+    const state = {
+      isOpen: false,
+      autoSpin: false,
+      lang: options.lang || "gu",
+      rotX: -4,
+      rotY: 0,
+      spinRaf: 0,
+    };
+
+    container.innerHTML = "";
+    const stage = document.createElement("div");
+    stage.className = "css3d-stage";
+
+    const rig = document.createElement("div");
+    rig.className = "css3d-rig";
+
+    const baseLeaf = document.createElement("div");
+    baseLeaf.className = "css3d-leaf css3d-base";
+
+    const insideRightFace = document.createElement("div");
+    insideRightFace.className = "css3d-face";
+    const imgInsideRight = document.createElement("img");
+    imgInsideRight.alt = "Mangalik Prasango";
+    insideRightFace.appendChild(imgInsideRight);
+
+    const backFace = document.createElement("div");
+    backFace.className = "css3d-face back-face";
+    const imgBack = document.createElement("img");
+    imgBack.alt = "Nimantrak";
+    backFace.appendChild(imgBack);
+
+    baseLeaf.appendChild(insideRightFace);
+    baseLeaf.appendChild(backFace);
+
+    const coverLeaf = document.createElement("div");
+    coverLeaf.className = "css3d-leaf css3d-cover";
+
+    const frontFace = document.createElement("div");
+    frontFace.className = "css3d-face";
+    const imgFront = document.createElement("img");
+    imgFront.alt = "Shubh Lagna Cover";
+    frontFace.appendChild(imgFront);
+
+    const insideLeftFace = document.createElement("div");
+    insideLeftFace.className = "css3d-face back-face";
+    const imgInsideLeft = document.createElement("img");
+    imgInsideLeft.alt = "Wedding Invitation";
+    insideLeftFace.appendChild(imgInsideLeft);
+
+    coverLeaf.appendChild(frontFace);
+    coverLeaf.appendChild(insideLeftFace);
+
+    rig.appendChild(baseLeaf);
+    rig.appendChild(coverLeaf);
+    stage.appendChild(rig);
+    container.appendChild(stage);
+
+    function applyTextures(lang) {
+      const canvases = global.WeddingCardTextures.createCanvases(lang);
+      imgFront.src = canvases.frontCover.toDataURL("image/png");
+      imgInsideLeft.src = canvases.insideLeft.toDataURL("image/png");
+      imgInsideRight.src = canvases.insideRight.toDataURL("image/png");
+      imgBack.src = canvases.backCover.toDataURL("image/png");
+    }
+    applyTextures(state.lang);
+
+    function updateTransforms() {
+      const openScale = state.isOpen && container.clientWidth < 520 ? 0.68 : state.isOpen ? 0.85 : 1;
+      const shiftX = state.isOpen ? 50 : 0;
+      rig.style.transform = `translateX(${shiftX}%) scale(${openScale}) rotateX(${state.rotX}deg) rotateY(${state.rotY}deg)`;
+      coverLeaf.style.transform = state.isOpen ? "rotateY(-165deg)" : "rotateY(0deg)";
+    }
+    updateTransforms();
+
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let baseRotY = 0;
+    let baseRotX = 0;
+
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseRotY = state.rotY;
+      baseRotX = state.rotX;
+      rig.classList.add("is-dragging");
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 5) moved = true;
+      state.rotY = baseRotY + dx * 0.45;
+      state.rotX = Math.max(-28, Math.min(28, baseRotX - dy * 0.25));
+      updateTransforms();
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      rig.classList.remove("is-dragging");
+      if (!moved) {
+        api.toggleOpen();
+        if (typeof options.onToggleOpen === "function") {
+          options.onToggleOpen(state.isOpen);
+        }
+      }
+    });
+
+    function spinLoop() {
+      if (state.autoSpin && !dragging) {
+        state.rotY += 0.65;
+        updateTransforms();
+      }
+      state.spinRaf = requestAnimationFrame(spinLoop);
+    }
+    spinLoop();
+
+    const api = {
+      isFallback: true,
+      setOpen(open) {
+        state.isOpen = open;
+        if (open) {
+          state.rotY = 0;
+          state.rotX = -3;
+        }
+        updateTransforms();
+      },
+      toggleOpen() {
+        this.setOpen(!state.isOpen);
+        return state.isOpen;
+      },
+      setPreset(preset) {
+        if (preset === "cover") {
+          state.isOpen = false;
+          state.rotY = 0;
+          state.rotX = -4;
+        } else if (preset === "inside") {
+          state.isOpen = true;
+          state.rotY = 0;
+          state.rotX = -3;
+        } else if (preset === "back") {
+          state.isOpen = false;
+          state.rotY = 180;
+          state.rotX = -4;
+        }
+        updateTransforms();
+      },
+      setAutoSpin(enabled) {
+        state.autoSpin = enabled;
+      },
+      setLanguage(lang) {
+        if (state.lang === lang) return;
+        state.lang = lang;
+        applyTextures(lang);
+      },
+      isOpen() {
+        return state.isOpen;
+      },
+      dispose() {
+        cancelAnimationFrame(state.spinRaf);
+        container.innerHTML = "";
+      },
+    };
+    return api;
+  }
+
   function initWedding3DScene(container, options = {}) {
-    if (!container || typeof THREE === "undefined") {
-      return null;
+    if (!container) return null;
+    if (typeof THREE === "undefined") {
+      return initCss3DFallbackCard(container, options);
     }
 
     const state = {
@@ -29,12 +204,12 @@
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
     function getResponsiveZ(open) {
       const aspect = camera.aspect || 1;
-      const baseZ = open ? 6.85 : 6.2;
+      const baseZ = open ? 7.85 : 6.2;
       if (aspect >= 1.05) return baseZ;
-      const neededWidth = open ? 5.6 : 3.2;
+      const neededWidth = open ? 6.15 : 3.45;
       const vFovRad = (camera.fov * Math.PI) / 180;
       const fitZ = neededWidth / (2 * Math.tan(vFovRad / 2) * aspect);
-      return Math.max(baseZ, Math.min(fitZ, 12.2));
+      return Math.max(baseZ, Math.min(fitZ, 13.0));
     }
     state.targetCamPos.set(0, 0.35, getResponsiveZ(false));
     camera.position.copy(state.targetCamPos);
@@ -47,11 +222,10 @@
         powerPreference: "high-performance",
       });
     } catch (e) {
-      container.innerHTML =
-        '<div style="padding:32px;text-align:center;color:#740b18;">3D WebGL view unavailable in this browser. Please read all wedding details below.</div>';
-      return null;
+      return initCss3DFallbackCard(container, options);
     }
 
+    container.innerHTML = "";
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputEncoding = THREE.sRGBEncoding;
@@ -61,28 +235,37 @@
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    // OrbitControls
-    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.enablePan = false;
-    controls.minDistance = 3.2;
-    controls.maxDistance = 13.5;
-    controls.maxPolarAngle = Math.PI * 0.72;
-    controls.minPolarAngle = Math.PI * 0.22;
+    // OrbitControls (with safe built-in fallback if OrbitControls.js didn't load)
+    let controls;
+    if (typeof THREE.OrbitControls === "function") {
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enablePan = false;
+      controls.minDistance = 3.2;
+      controls.maxDistance = 13.5;
+      controls.maxPolarAngle = Math.PI * 0.72;
+      controls.minPolarAngle = Math.PI * 0.22;
+      controls.addEventListener("start", () => {
+        state.animatingCamera = false;
+      });
+    } else {
+      controls = {
+        target: new THREE.Vector3(0, 0, 0),
+        update() {
+          camera.lookAt(this.target);
+        },
+      };
+    }
 
-    controls.addEventListener("start", () => {
-      state.animatingCamera = false;
-    });
-
-    // Studio Lighting (Pearl White, Silver Specular, Crimson Rim)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
+    // Studio Lighting (Warm Ivory Key, Champagne Gold Specular, Emerald Rim)
+    const ambientLight = new THREE.AmbientLight(0xfffaf0, 0.82);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe8dce0, 0.55);
+    const hemiLight = new THREE.HemisphereLight(0xfff7e0, 0x0b2e26, 0.65);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffaf8, 0.95);
+    const keyLight = new THREE.DirectionalLight(0xfff6dc, 1.05);
     keyLight.position.set(4.5, 6.5, 6.0);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 1024;
@@ -92,33 +275,33 @@
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    // Silver cool rim light
-    const silverRim = new THREE.PointLight(0xe5ecf6, 0.85, 22);
-    silverRim.position.set(-5.0, 2.5, 3.5);
-    scene.add(silverRim);
+    // Champagne Gold cool/warm rim light
+    const goldRim = new THREE.PointLight(0xf4dc95, 0.95, 22);
+    goldRim.position.set(-5.0, 2.5, 3.5);
+    scene.add(goldRim);
 
-    // Subtle crimson accent light from below/right
-    const crimsonAccent = new THREE.PointLight(0xc41e33, 0.42, 18);
-    crimsonAccent.position.set(4.0, -2.5, -3.0);
-    scene.add(crimsonAccent);
+    // Subtle Emerald accent light from below/right
+    const emeraldAccent = new THREE.PointLight(0x1f7a68, 0.65, 18);
+    emeraldAccent.position.set(4.0, -2.5, -3.0);
+    scene.add(emeraldAccent);
 
     // Card Dimensions
     const CARD_W = 2.65;
     const CARD_H = 3.72;
     const CARD_T = 0.045;
 
-    let textures = global.WeddingCardTextures.createTextures(THREE, state.lang);
+    let textures = global.WeddingCardTextures.createTextures(THREE);
 
-    const silverEdgeMat = new THREE.MeshStandardMaterial({
-      color: 0xd6dbe2,
-      metalness: 0.78,
-      roughness: 0.24,
+    const goldEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      metalness: 0.82,
+      roughness: 0.22,
     });
 
-    const crimsonVelvetMat = new THREE.MeshStandardMaterial({
-      color: 0x9e1324,
-      metalness: 0.18,
-      roughness: 0.55,
+    const emeraldVelvetMat = new THREE.MeshStandardMaterial({
+      color: 0x0b382f,
+      metalness: 0.22,
+      roughness: 0.48,
     });
 
     function makePaperFaceMat(map) {
@@ -146,10 +329,10 @@
     // Base / Right Panel (Inside Right on +z, Back Cover on -z)
     const baseGeo = new THREE.BoxGeometry(CARD_W, CARD_H, CARD_T);
     const baseMats = [
-      silverEdgeMat, // +x
-      silverEdgeMat, // -x
-      silverEdgeMat, // +y
-      silverEdgeMat, // -y
+      goldEdgeMat, // +x
+      goldEdgeMat, // -x
+      goldEdgeMat, // +y
+      goldEdgeMat, // -y
       insideRightMat, // +z
       backCoverMat, // -z
     ];
@@ -158,9 +341,9 @@
     baseMesh.receiveShadow = true;
     cardRig.add(baseMesh);
 
-    // Silver Spine Rod
+    // Gold Spine Rod
     const spineGeo = new THREE.CylinderGeometry(CARD_T * 0.56, CARD_T * 0.56, CARD_H + 0.01, 20);
-    const spineMesh = new THREE.Mesh(spineGeo, silverEdgeMat);
+    const spineMesh = new THREE.Mesh(spineGeo, goldEdgeMat);
     spineMesh.position.set(-CARD_W / 2, 0, CARD_T * 0.52);
     spineMesh.castShadow = true;
     cardRig.add(spineMesh);
@@ -172,10 +355,10 @@
 
     const coverGeo = new THREE.BoxGeometry(CARD_W, CARD_H, CARD_T);
     const coverMats = [
-      silverEdgeMat, // +x
-      silverEdgeMat, // -x
-      silverEdgeMat, // +y
-      silverEdgeMat, // -y
+      goldEdgeMat, // +x
+      goldEdgeMat, // -x
+      goldEdgeMat, // +y
+      goldEdgeMat, // -y
       frontCoverMat, // +z (Front Cover)
       insideLeftMat, // -z (Inside Left when opened)
     ];
@@ -185,21 +368,22 @@
     coverMesh.receiveShadow = true;
     coverPivot.add(coverMesh);
 
-    // 3D Raised Crimson & Silver Wax Seal Medallion on Front Cover
+    // 3D Raised Emerald & Gold Wax Seal Medallion on Front Cover (clear of venue & button)
     const sealGroup = new THREE.Group();
-    sealGroup.position.set(0, -0.78, CARD_T * 0.55);
+    sealGroup.position.set(0, -1.22, CARD_T * 0.55);
+    sealGroup.scale.setScalar(0.8);
     coverMesh.add(sealGroup);
 
     const sealOuter = new THREE.Mesh(
       new THREE.CylinderGeometry(0.24, 0.25, 0.032, 36),
-      silverEdgeMat
+      goldEdgeMat
     );
     sealOuter.rotation.x = Math.PI / 2;
     sealGroup.add(sealOuter);
 
     const sealInner = new THREE.Mesh(
       new THREE.CylinderGeometry(0.19, 0.2, 0.042, 36),
-      crimsonVelvetMat
+      emeraldVelvetMat
     );
     sealInner.rotation.x = Math.PI / 2;
     sealGroup.add(sealInner);
@@ -210,9 +394,9 @@
     scene.add(pedestalGroup);
 
     const discMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.35,
-      metalness: 0.15,
+      color: 0x0c2c26,
+      roughness: 0.42,
+      metalness: 0.25,
     });
     const pedestalDisc = new THREE.Mesh(
       new THREE.CylinderGeometry(2.35, 2.55, 0.08, 64),
@@ -221,26 +405,25 @@
     pedestalDisc.receiveShadow = true;
     pedestalGroup.add(pedestalDisc);
 
-    const pedestalSilverRing = new THREE.Mesh(
+    const pedestalGoldRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.38, 0.028, 16, 80),
-      silverEdgeMat
+      goldEdgeMat
     );
-    pedestalSilverRing.rotation.x = Math.PI / 2;
-    pedestalSilverRing.position.y = 0.04;
-    pedestalGroup.add(pedestalSilverRing);
+    pedestalGoldRing.rotation.x = Math.PI / 2;
+    pedestalGoldRing.position.y = 0.04;
+    pedestalGroup.add(pedestalGoldRing);
 
-    const pedestalCrimsonRing = new THREE.Mesh(
+    const pedestalInnerRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.15, 0.016, 12, 80),
-      crimsonVelvetMat
+      emeraldVelvetMat
     );
-    pedestalCrimsonRing.rotation.x = Math.PI / 2;
-    pedestalCrimsonRing.position.y = 0.042;
-    pedestalGroup.add(pedestalCrimsonRing);
+    pedestalInnerRing.rotation.x = Math.PI / 2;
+    pedestalInnerRing.position.y = 0.042;
+    pedestalGroup.add(pedestalInnerRing);
 
-    // Floating 3D Crimson & Silver Petals / Sparkles
+    // Floating 3D Golden & Ivory Petals / Sparkles
     const petals = [];
     const petalGeo = new THREE.PlaneGeometry(0.11, 0.075, 2, 2);
-    // Slight curve on petal
     const posAttr = petalGeo.attributes.position;
     for (let i = 0; i < posAttr.count; i++) {
       const px = posAttr.getX(i);
@@ -248,23 +431,23 @@
     }
     petalGeo.computeVertexNormals();
 
-    const petalRedMat = new THREE.MeshStandardMaterial({
-      color: 0xb91c2e,
-      roughness: 0.5,
-      metalness: 0.1,
+    const petalGoldMat = new THREE.MeshStandardMaterial({
+      color: 0xf0d27a,
+      roughness: 0.25,
+      metalness: 0.85,
       side: THREE.DoubleSide,
     });
-    const petalSilverMat = new THREE.MeshStandardMaterial({
-      color: 0xe2e6ec,
-      roughness: 0.25,
-      metalness: 0.8,
+    const petalIvoryMat = new THREE.MeshStandardMaterial({
+      color: 0xfbf7ee,
+      roughness: 0.45,
+      metalness: 0.15,
       side: THREE.DoubleSide,
     });
 
     for (let i = 0; i < 36; i++) {
       const mesh = new THREE.Mesh(
         petalGeo,
-        i % 3 === 0 ? petalSilverMat : petalRedMat
+        i % 3 === 0 ? petalIvoryMat : petalGoldMat
       );
       const radius = 2.1 + Math.random() * 2.8;
       const angle = Math.random() * Math.PI * 2;
@@ -321,7 +504,7 @@
     function applyOpenState(open) {
       state.isOpen = open;
       state.targetAngle = open ? -Math.PI * 0.87 : 0;
-      state.targetCenterX = open ? CARD_W * 0.45 : 0;
+      state.targetCenterX = open ? CARD_W * 0.52 : 0;
     }
 
     const api = {
@@ -452,6 +635,9 @@
       cancelAnimationFrame(frameId);
       window.removeEventListener("resize", handleResize);
       renderer.dispose();
+      if (renderer.domElement && renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
     };
 
     return api;
