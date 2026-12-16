@@ -5,6 +5,9 @@
   const GOOGLE_SHEET_WEBAPP_URL =
     "https://script.google.com/macros/s/AKfycbwQldxw4YxudIe6obTQGIEiLacRkpdyJi7QSkTcrfT9_jWVQRwNPGG4wK5qClEP98oI/exec";
 
+  // Custom Wedding Song — place your MP3 file in this folder as "music.mp3"
+  const CUSTOM_SONG_URL = "./music/song.mp3";
+  
   // 1. Initialize 3D Wedding Card Scene (with automatic CDN + CSS 3D fallback)
   const webglHost = document.getElementById("webgl-container");
   const presetBtns = document.querySelectorAll("[data-camera-preset]");
@@ -595,12 +598,26 @@
   renderWishes(false);
   syncWishesFromGoogleSheet();
 
-  // 6. Optional Gentle Ambient Chimes (Web Audio API)
+  // 6. Auto-Start Wedding Song (./music/song.mp3) + One-Click Turn Off Button Only
   const audioBtn = document.getElementById("audioToggleBtn");
   const audioLabel = document.getElementById("audioLabel");
+  let bgAudio = null;
   let audioCtx = null;
   let chimeTimer = null;
   let isPlaying = false;
+  let userMuted = false;
+
+  function syncAudioUI(playing) {
+    isPlaying = playing;
+    if (!audioBtn) return;
+    audioBtn.classList.toggle("is-playing", playing);
+    if (userMuted) {
+      audioBtn.hidden = true;
+    } else if (audioLabel) {
+      audioLabel.textContent = "Turn Off Music";
+    }
+  }
+
 
   function playSoftBell(freq, duration) {
     if (!audioCtx) return;
@@ -618,11 +635,19 @@
     osc.stop(now + duration + 0.05);
   }
 
-  function startChimes() {
+  async function startChimes() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
+    if (!AudioContext) return false;
     if (!audioCtx) audioCtx = new AudioContext();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended")
+      {
+      try {
+        await audioCtx.resume();
+      } catch {
+        return false;
+      }
+    }
+    if (audioCtx.state !== "running") return false;
 
     const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
     let idx = 0;
@@ -631,6 +656,7 @@
       idx = (idx + 1 + Math.floor(Math.random() * 2)) % notes.length;
       playSoftBell(notes[idx], 2.4);
     }, 1450);
+    return true;
   }
 
   function stopChimes() {
@@ -640,17 +666,66 @@
     }
   }
 
+  async function startMusic(isAutoAttempt) {
+    if (userMuted || isPlaying) return false;
+    const songUrl = CUSTOM_SONG_URL.trim();
+    if (songUrl) {
+      if (!bgAudio) {
+        bgAudio = new Audio(songUrl);
+        bgAudio.loop = true;
+        bgAudio.volume = 0.6;
+      }
+      try {
+        await bgAudio.play();
+
+        syncAudioUI(true);
+        return true;
+      } catch (err) {
+        if (isAutoAttempt && err && err.name === "NotAllowedError") {
+          return false;
+        }
+      }
+    }
+    if (!isAutoAttempt && (await startChimes())) {
+      syncAudioUI(true);
+      return true;
+    }
+    return false;
+  }
+  function stopMusicPermanently() {
+    userMuted = true;
+    if (bgAudio && !bgAudio.paused) {
+      bgAudio.pause();
+      bgAudio.currentTime = 0;
+    }
+    stopChimes();
+    removeGestureListeners();
+    syncAudioUI(false);
+  }
+
+  function onFirstInteraction(e) {
+    if (userMuted || isPlaying) return;
+    if (audioBtn && audioBtn.contains(e.target)) return;
+    startMusic(false).then((started) => {
+      if (started) removeGestureListeners();
+    });
+  }
+  function removeGestureListeners() {
+    window.removeEventListener("click", onFirstInteraction);
+    window.removeEventListener("touchend", onFirstInteraction);
+    window.removeEventListener("touchstart", onFirstInteraction);
+    window.removeEventListener("keydown", onFirstInteraction);
+  }
+  window.addEventListener("click", onFirstInteraction);
+  window.addEventListener("touchend", onFirstInteraction);
+  window.addEventListener("touchstart", onFirstInteraction);
+  window.addEventListener("keydown", onFirstInteraction);
+  // Attempt immediate autoplay as soon as website opens
+  startMusic(true);
+  
   if (audioBtn) {
     audioBtn.addEventListener("click", () => {
-      isPlaying = !isPlaying;
-      audioBtn.classList.toggle("is-playing", isPlaying);
-      if (isPlaying) {
-        startChimes();
-        if (audioLabel) audioLabel.textContent = "Music On";
-      } else {
-        stopChimes();
-        if (audioLabel) audioLabel.textContent = "Music";
-      }
+      stopMusicPermanently();
     });
   }
 })();
