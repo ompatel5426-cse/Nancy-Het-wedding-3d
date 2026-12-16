@@ -29,8 +29,39 @@
   display: none !important;
 }
 
+/* Royal Welcome Overlay (Instant Mobile + Desktop Audio Unlock) */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 40%, rgba(14, 50, 43, 0.96) 0%, rgba(4, 17, 14, 0.98) 100%);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+}
+
+.welcome-overlay.is-dismissed {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 40px 28px;
+  border-radius: var(--radius-xl);
+  background: var(--emerald-grad);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
   text-align: center;
 }
+
 .welcome-mantra {
   margin: 0 0 18px;
   font-family: "Cinzel", serif;
@@ -38,6 +69,7 @@
   letter-spacing: 0.14em;
   color: var(--gold-bright);
 }
+
 .welcome-seal {
   width: 96px;
   height: 96px;
@@ -54,10 +86,12 @@
   box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.15), 0 14px 34px rgba(212, 175, 55, 0.38);
   animation: sealPulse 2.2s ease-in-out infinite;
 }
+
 @keyframes sealPulse {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.14), 0 14px 34px rgba(212, 175, 55, 0.36); }
   50% { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(212, 175, 55, 0.06), 0 18px 40px rgba(212, 175, 55, 0.48); }
 }
+
 .welcome-names {
   margin: 0 0 6px;
   font-family: "Cormorant Garamond", serif;
@@ -65,12 +99,14 @@
   color: var(--ivory);
   line-height: 1.1;
 }
+
 .welcome-date {
   margin: 0 0 24px;
   font-size: 0.9rem;
   color: var(--gold-bright);
   font-weight: 600;
 }
+
 .welcome-btn {
   padding: 13px 28px;
   font-size: 0.96rem;
