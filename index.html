@@ -13,6 +13,27 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="book-mode">
+
+  <!-- Background Wedding Song (Preloaded for Phone & Laptop) -->
+  <audio id="bgMusic" src="./music/song.mp3" preload="auto" loop playsinline></audio>
+  
+  <!-- One-Tap Royal Welcome Seal (Unlocks Instant Sound on All Phones & Laptops) -->
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="welcome-card">
+      <div class="gold-corner tl"></div>
+      <div class="gold-corner tr"></div>
+      <div class="gold-corner bl"></div>
+      <div class="gold-corner br"></div>
+      <p class="welcome-mantra">|| Shri Ganeshaya Namah ||</p>
+      <div class="welcome-seal">N ♥ H</div>
+      <h2 class="welcome-names">Chi. Nancy &amp; Chi. Het</h2>
+      <p class="welcome-date">Sunday, 31 January 2027 • Dholi, Mahisagar</p>
+      <button id="welcomeEnterBtn" class="btn-gold welcome-btn" type="button">
+        Tap to Open Invitation
+      </button>
+    </div>
+  </div>
+
   <!-- Ambient Golden Sparkle Backdrop -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="bg-orb orb-1"></div>

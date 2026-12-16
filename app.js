@@ -5,9 +5,9 @@
   const GOOGLE_SHEET_WEBAPP_URL =
     "https://script.google.com/macros/s/AKfycbwQldxw4YxudIe6obTQGIEiLacRkpdyJi7QSkTcrfT9_jWVQRwNPGG4wK5qClEP98oI/exec";
 
-  // Custom Wedding Song — place your MP3 file in this folder as "music.mp3"
+  // Custom Wedding Song — place your MP3 file inside the "music" folder as "song.mp3"
   const CUSTOM_SONG_URL = "./music/song.mp3";
-  
+
   // 1. Initialize 3D Wedding Card Scene (with automatic CDN + CSS 3D fallback)
   const webglHost = document.getElementById("webgl-container");
   const presetBtns = document.querySelectorAll("[data-camera-preset]");
@@ -598,14 +598,32 @@
   renderWishes(false);
   syncWishesFromGoogleSheet();
 
-  // 6. Auto-Start Wedding Song (./music/song.mp3) + One-Click Turn Off Button Only
+  // 6. Auto-Start Wedding Song (./music/song.mp3) on Phone & Laptop + Turn Off Only
   const audioBtn = document.getElementById("audioToggleBtn");
   const audioLabel = document.getElementById("audioLabel");
-  let bgAudio = null;
+  const welcomeOverlay = document.getElementById("welcomeOverlay");
+  let bgAudio = document.getElementById("bgMusic");
   let audioCtx = null;
   let chimeTimer = null;
   let isPlaying = false;
   let userMuted = false;
+
+  if (bgAudio) {
+    if (CUSTOM_SONG_URL.trim() && bgAudio.getAttribute("src") !== CUSTOM_SONG_URL.trim()) {
+      bgAudio.src = CUSTOM_SONG_URL.trim();
+    }
+    bgAudio.loop = true;
+    bgAudio.volume = 0.65;
+  }
+
+  function dismissWelcomeOverlay() {
+    if (welcomeOverlay && !welcomeOverlay.classList.contains("is-dismissed")) {
+      welcomeOverlay.classList.add("is-dismissed");
+      setTimeout(() => {
+        welcomeOverlay.hidden = true;
+      }, 600);
+    }
+  }
 
   function syncAudioUI(playing) {
     isPlaying = playing;
@@ -617,7 +635,6 @@
       audioLabel.textContent = "Turn Off Music";
     }
   }
-
 
   function playSoftBell(freq, duration) {
     if (!audioCtx) return;
@@ -639,8 +656,7 @@
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return false;
     if (!audioCtx) audioCtx = new AudioContext();
-    if (audioCtx.state === "suspended")
-      {
+    if (audioCtx.state === "suspended") {
       try {
         await audioCtx.resume();
       } catch {
@@ -666,32 +682,62 @@
     }
   }
 
-  async function startMusic(isAutoAttempt) {
-    if (userMuted || isPlaying) return false;
+  function startMusicSync(isAutoAttempt) {
+    if (userMuted || isPlaying) return Promise.resolve(false);
     const songUrl = CUSTOM_SONG_URL.trim();
     if (songUrl) {
       if (!bgAudio) {
         bgAudio = new Audio(songUrl);
         bgAudio.loop = true;
-        bgAudio.volume = 0.6;
+        bgAudio.volume = 0.65;
       }
       try {
-        await bgAudio.play();
-
-        syncAudioUI(true);
-        return true;
-      } catch (err) {
-        if (isAutoAttempt && err && err.name === "NotAllowedError") {
-          return false;
+        // Call .play() synchronously inside user tap so iOS Safari & Android Chrome allow it
+        const p = bgAudio.play();
+        if (p && typeof p.then === "function") {
+          return p
+            .then(() => {
+              syncAudioUI(true);
+              dismissWelcomeOverlay();
+              removeGestureListeners();
+              return true;
+            })
+            .catch((err) => {
+              if (isAutoAttempt && err && err.name === "NotAllowedError") {
+                return false;
+              }
+              if (!isAutoAttempt) {
+                return startChimes().then((ok) => {
+                  if (ok) {
+                    syncAudioUI(true);
+                    removeGestureListeners();
+                  }
+                  return ok;
+                });
+              }
+              return false;
+            });
         }
+        syncAudioUI(true);
+        dismissWelcomeOverlay();
+        removeGestureListeners();
+        return Promise.resolve(true);
+      } catch {
+        // Fall through to chimes on non-auto interaction
       }
     }
-    if (!isAutoAttempt && (await startChimes())) {
-      syncAudioUI(true);
-      return true;
+    if (!isAutoAttempt) {
+      return startChimes().then((ok) => {
+        if (ok) {
+          syncAudioUI(true);
+          removeGestureListeners();
+        }
+        return ok;
+      });
     }
-    return false;
+    return Promise.resolve(false);
   }
+
   function stopMusicPermanently() {
     userMuted = true;
     if (bgAudio && !bgAudio.paused) {
@@ -700,31 +746,39 @@
     }
     stopChimes();
     removeGestureListeners();
+    dismissWelcomeOverlay();
     syncAudioUI(false);
   }
 
   function onFirstInteraction(e) {
     if (userMuted || isPlaying) return;
     if (audioBtn && audioBtn.contains(e.target)) return;
-    startMusic(false).then((started) => {
-      if (started) removeGestureListeners();
-    });
+    startMusicSync(false);
   }
+
   function removeGestureListeners() {
     window.removeEventListener("click", onFirstInteraction);
     window.removeEventListener("touchend", onFirstInteraction);
-    window.removeEventListener("touchstart", onFirstInteraction);
     window.removeEventListener("keydown", onFirstInteraction);
   }
+
+  if (welcomeOverlay) {
+    welcomeOverlay.addEventListener("click", () => {
+      startMusicSync(false);
+      dismissWelcomeOverlay();
+    });
+  }
+
   window.addEventListener("click", onFirstInteraction);
   window.addEventListener("touchend", onFirstInteraction);
-  window.addEventListener("touchstart", onFirstInteraction);
   window.addEventListener("keydown", onFirstInteraction);
+
   // Attempt immediate autoplay as soon as website opens
-  startMusic(true);
-  
+  startMusicSync(true);
+
   if (audioBtn) {
-    audioBtn.addEventListener("click", () => {
+    audioBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       stopMusicPermanently();
     });
   }

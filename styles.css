@@ -29,6 +29,53 @@
   display: none !important;
 }
 
+  text-align: center;
+}
+.welcome-mantra {
+  margin: 0 0 18px;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+.welcome-seal {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: var(--emerald-950);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cinzel", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.15), 0 14px 34px rgba(212, 175, 55, 0.38);
+  animation: sealPulse 2.2s ease-in-out infinite;
+}
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.14), 0 14px 34px rgba(212, 175, 55, 0.36); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(212, 175, 55, 0.06), 0 18px 40px rgba(212, 175, 55, 0.48); }
+}
+.welcome-names {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  color: var(--ivory);
+  line-height: 1.1;
+}
+.welcome-date {
+  margin: 0 0 24px;
+  font-size: 0.9rem;
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+.welcome-btn {
+  padding: 13px 28px;
+  font-size: 0.96rem;
+}
+
 html {
   scroll-behavior: smooth;
 }
