@@ -10,16 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body class="book-mode">
 
   <!-- Background Wedding Song (Preloaded for Phone & Laptop) -->
   <audio id="bgMusic" src="./music/song.mp3" preload="auto" loop playsinline></audio>
-  
+
   <!-- One-Tap Royal Welcome Seal (Unlocks Instant Sound on All Phones & Laptops) -->
-  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
-    <div class="welcome-card">
+  <div id="welcomeOverlay" class="welcome-overlay" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="welcome-card" style="position:relative;">
       <div class="gold-corner tl"></div>
       <div class="gold-corner tr"></div>
       <div class="gold-corner bl"></div>
@@ -557,8 +557,8 @@
   <!-- Local Three.js r128 + OrbitControls (plus automatic CDN + CSS 3D fallback) -->
   <script src="./vendor/three.min.js"></script>
   <script src="./vendor/OrbitControls.js"></script>
-  <script src="./cardTextures.js"></script>
-  <script src="./scene3d.js"></script>
-  <script src="./app.js"></script>
+  <script src="./cardTextures.js?v=6"></script>
+  <script src="./scene3d.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

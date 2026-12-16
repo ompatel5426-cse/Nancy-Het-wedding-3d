@@ -1466,6 +1466,22 @@ body.scroll-mode .book-nav-dock {
   .ceremonies-grid.three-col {
     grid-template-columns: 1fr;
   }
+  .cover-copy {
+    text-align: center;
+  }
+  .gold-divider.left-lg {
+    margin: 12px auto 18px;
+  }
+  .cover-sub {
+    margin: 0 auto 20px;
+  }
+  .countdown-mini {
+    margin: 0 auto 24px;
+    max-width: 340px;
+  }
+  .hero-cta-row {
+    justify-content: center;  
+  }
   .union-seal-col {
     display: flex;
     justify-content: center;
